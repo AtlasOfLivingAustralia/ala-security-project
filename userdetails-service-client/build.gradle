@@ -55,6 +55,7 @@ dependencies {
     testImplementation group: 'com.squareup.okhttp3', name: 'mockwebserver', version: '3.14.9'
     testImplementation group: 'junit', name: 'junit', version: '4.11'
     testImplementation group: 'org.assertj', name: 'assertj-core', version: '2.6.0'
+    testImplementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.19.2'
 }
 
 task integrationTest(type: Test) {

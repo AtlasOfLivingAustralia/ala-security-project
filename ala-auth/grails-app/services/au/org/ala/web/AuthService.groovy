@@ -88,7 +88,7 @@ class AuthService implements IAuthService {
         log.info("Clearing userDetailsByIdCache")
     }
 
-    @Cacheable("userDetailsCache")
+    @Cacheable(cacheNames = "userDetailsCache", unless = "#result == null || #result.isEmpty() || !#result.isPresent()")
     Optional<UserDetails> getUserForUserIdInternal(String userId, boolean includeProps = true) {
         if (!userId) return Optional.empty() // this would have failed anyway
         def call = userDetailsClient.getUserDetails(userId, includeProps)
@@ -139,7 +139,7 @@ class AuthService implements IAuthService {
         return getUserDetailsByIdInternal(userIds, includeProps).orElse(null)
     }
 
-    @Cacheable("userDetailsByIdCache")
+    @Cacheable(cacheNames = "userDetailsByIdCache", unless = "#result == null || #result.isEmpty() || !#result.isPresent()")
     Optional<UserDetailsFromIdListResponse> getUserDetailsByIdInternal(List<String> userIds, boolean includeProps = true) {
         def call = userDetailsClient.getUserDetailsFromIdList(new UserDetailsFromIdListRequest(userIds, includeProps))
         try {
