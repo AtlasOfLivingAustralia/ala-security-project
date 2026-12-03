@@ -3,12 +3,11 @@ package au.org.ala.web
 import au.org.ala.userdetails.UserDetailsClient
 import au.org.ala.userdetails.UserDetailsFromIdListRequest
 import au.org.ala.userdetails.UserDetailsFromIdListResponse
-import grails.plugin.cache.CacheEvict
-import grails.plugin.cache.Cacheable
 import grails.web.mapping.LinkGenerator
 import groovy.util.logging.Slf4j
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.cache.CacheManager
+import org.springframework.cache.annotation.CacheEvict
+import org.springframework.cache.annotation.Cacheable
 
 import jakarta.servlet.http.HttpServletRequest
 
@@ -26,9 +25,6 @@ class AuthService implements IAuthService {
 
     @Autowired
     LinkGenerator linkGenerator
-
-    @Autowired(required = false)
-    CacheManager cacheManager
 
     String getEmail() {
         delegateService.getEmail()
@@ -74,6 +70,7 @@ class AuthService implements IAuthService {
         loginUrl("${requestPath}${requestQuery}")
     }
 
+    @Cacheable(cacheNames = 'userDetailsCache', unless = '#result == null')
     UserDetails getUserForUserId(String userId, boolean includeProps = true) {
         return getUserForUserIdInternal(userId, includeProps).orElse(null)
     }
@@ -88,7 +85,6 @@ class AuthService implements IAuthService {
         log.info("Clearing userDetailsByIdCache")
     }
 
-    @Cacheable(cacheNames = "userDetailsCache", unless = "#result == null || #result.isEmpty() || !#result.isPresent()")
     Optional<UserDetails> getUserForUserIdInternal(String userId, boolean includeProps = true) {
         if (!userId) return Optional.empty() // this would have failed anyway
         def call = userDetailsClient.getUserDetails(userId, includeProps)
@@ -110,6 +106,7 @@ class AuthService implements IAuthService {
         return Optional.empty()
     }
 
+    @Cacheable(cacheNames = 'userDetailsCache', unless = '#result == null')
     UserDetails getUserForEmailAddress(String emailAddress, boolean includeProps = true) {
         // The user details service lookup service should accept either a numerical id or email address and respond appropriately
         return getUserForUserId(emailAddress, includeProps)
@@ -135,11 +132,11 @@ class AuthService implements IAuthService {
      * @param userIds
      * @return
      */
+    @Cacheable(cacheNames = 'userDetailsByIdCache', unless = '#result == null')
     def getUserDetailsById(List<String> userIds, boolean includeProps = true) {
         return getUserDetailsByIdInternal(userIds, includeProps).orElse(null)
     }
 
-    @Cacheable(cacheNames = "userDetailsByIdCache", unless = "#result == null || #result.isEmpty() || !#result.isPresent()")
     Optional<UserDetailsFromIdListResponse> getUserDetailsByIdInternal(List<String> userIds, boolean includeProps = true) {
         def call = userDetailsClient.getUserDetailsFromIdList(new UserDetailsFromIdListRequest(userIds, includeProps))
         try {
