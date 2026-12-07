@@ -34,6 +34,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.boot.web.servlet.FilterRegistrationBean
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.cache.annotation.EnableCaching
 import org.springframework.core.Ordered
 import org.springframework.util.AntPathMatcher
 
@@ -42,6 +43,7 @@ import jakarta.servlet.Filter
 
 @CompileStatic
 @Configuration("alaAuthPluginConfiguration")
+@EnableCaching
 @EnableConfigurationProperties([CasClientProperties, CoreAuthProperties])
 @Slf4j
 class AuthPluginConfig {

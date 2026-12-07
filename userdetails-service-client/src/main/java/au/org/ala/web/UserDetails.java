@@ -5,7 +5,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
-import java.beans.ConstructorProperties;
 import java.io.Serializable;
 import java.util.*;
 
@@ -42,14 +41,12 @@ public class UserDetails implements Serializable {
 
     private Set<String> roles = new HashSet<String>();
 
-    @ConstructorProperties({"id", "firstName", "lastName", "userName", "email", "userId", "locked", "activated", "roles"})
     public UserDetails(Long id, String firstName, String lastName, String userName, String email, String userId, Boolean locked, Boolean activated, Set<String> roles) {
         this(id, firstName, lastName, userName, userId, locked, roles);
         this.email = email;
         this.activated = activated;
     }
 
-    @ConstructorProperties({"id", "firstName", "lastName", "userName", "userId", "locked", "roles"})
     @Deprecated
     public UserDetails(Long id, String firstName, String lastName, String userName, String userId, Boolean locked, Set<String> roles) {
         this.id = id;
@@ -62,7 +59,6 @@ public class UserDetails implements Serializable {
         this.roles = roles;
     }
 
-    @ConstructorProperties({"id", "firstName", "lastName", "userName", "userId", "locked", "primaryUserType", "secondaryUserType", "organisation", "city", "state", "telephone", "roles"})
     @Deprecated
     public UserDetails(Long id, String firstName, String lastName, String userName, String userId, Boolean locked, @Deprecated String primaryUserType, @Deprecated String secondaryUserType, String organisation, String city, String state, @Deprecated String telephone, Set<String> roles) {
         this(id, firstName, lastName, userName, userId, locked, roles);
@@ -74,7 +70,6 @@ public class UserDetails implements Serializable {
         setTelephone(telephone);
     }
 
-    @ConstructorProperties({"id", "firstName", "lastName", "userName", "userId", "locked", "organisation", "city", "state", "country", "roles"})
     @Deprecated
     public UserDetails(Long id, String firstName, String lastName, String userName, String userId, Boolean locked, String organisation, String city, String state, String country, Set<String> roles) {
         this(id, firstName, lastName, userName, userId, locked, roles);
@@ -84,7 +79,6 @@ public class UserDetails implements Serializable {
         setCountry(country);
     }
 
-    @ConstructorProperties({"id", "firstName", "lastName", "userName", "email", "userId", "locked", "activated", "organisation", "city", "state", "country", "roles"})
     public UserDetails(Long id, String firstName, String lastName, String userName, String email, String userId, Boolean locked, Boolean activated, String organisation, String city, String state, String country, Set<String> roles) {
         this(id, firstName, lastName, userName, email, userId, locked, activated, roles);
         setOrganisation(organisation);
